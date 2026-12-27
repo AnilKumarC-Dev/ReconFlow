@@ -1,0 +1,4 @@
+trade_id,instrument_id,side,quantity,price,currency,settlement_date
+E2001,ORBIT,BUY,100,25.00,USD,2026-12-29
+E2002,NOVA,SELL,50,18.75,USD,2026-12-30
+E2004,LYRA,BUY,75,42.10,EUR,2027-01-04

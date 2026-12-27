@@ -1,0 +1,57 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: reconflow-run-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/reconflow}
+    username: postgres
+    password: admin1234
+  flyway:
+    schemas: ${DB_SCHEMA:reconflow_run}
+    default-schema: ${DB_SCHEMA:reconflow_run}
+    create-schemas: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA:reconflow_run}
+        jdbc:
+          time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 26MB
+
+services:
+  import:
+    base-url: ${IMPORT_SERVICE_URL:http://localhost:8082}
+  matching:
+    base-url: ${MATCHING_SERVICE_URL:http://localhost:8083}
+  exception:
+    base-url: ${EXCEPTION_SERVICE_URL:http://localhost:8084}
+  reporting:
+    base-url: ${REPORTING_SERVICE_URL:http://localhost:8085}
+  analysis:
+    base-url: ${ANALYSIS_SERVICE_URL:http://localhost:8086}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Run lifecycle and orchestration

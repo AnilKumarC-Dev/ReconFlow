@@ -1,0 +1,264 @@
+.results-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.run-summary-bar,
+.results-panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(29 51 84 / 3%);
+}
+
+.run-summary-bar {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+.run-summary-bar > div {
+  flex: 1;
+}
+
+.run-summary-bar h2 {
+  margin: 0 0 3px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.run-summary-bar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.button-outline {
+  min-width: 102px;
+  border-color: var(--border);
+  color: #33435c;
+  background: #fff;
+}
+
+.button-outline:hover {
+  border-color: #b8c8df;
+  background: #f9fbfe;
+}
+
+.results-panel {
+  min-height: 380px;
+  padding: 14px 16px;
+}
+
+.results-panel-heading {
+  display: grid;
+  gap: 10px;
+}
+
+.results-panel-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 680;
+}
+
+.results-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 125px 125px;
+  gap: 10px;
+}
+
+.results-filters label {
+  min-width: 0;
+}
+
+.results-filters input,
+.results-filters select {
+  width: 100%;
+  height: 33px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  color: #33435c;
+  background: #f8fafd;
+  font-size: 10px;
+}
+
+.results-filters input:focus,
+.results-filters select:focus {
+  border-color: #8ca4ff;
+  box-shadow: 0 0 0 3px rgb(54 94 244 / 10%);
+}
+
+.results-filters input::placeholder {
+  color: #8190a8;
+}
+
+.results-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.results-table th {
+  height: 29px;
+  padding: 0 10px;
+  color: #71819a;
+  background: #eff4fa;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.results-table th:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.results-table th:last-child {
+  border-radius: 0 5px 5px 0;
+}
+
+.results-table td {
+  height: 36px;
+  padding: 0 10px;
+  border-bottom: 1px solid #e0e8f2;
+  color: #33435c;
+}
+
+.result-trade-link {
+  color: var(--primary);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.result-trade-link:hover {
+  text-decoration: underline;
+}
+
+.quantity-comparison {
+  color: #bd6b16;
+  font-size: 9px;
+}
+
+.comparison-status {
+  display: inline-flex;
+  min-width: 67px;
+  min-height: 22px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.comparison-status.matched {
+  color: var(--green);
+  background: var(--green-light);
+}
+
+.comparison-status.exception {
+  color: #c6404b;
+  background: #fde9e9;
+}
+
+.empty-results {
+  height: 70px !important;
+  color: var(--muted) !important;
+  text-align: center;
+}
+
+.results-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.results-pagination > div {
+  display: flex;
+  gap: 8px;
+}
+
+.results-pagination button {
+  min-width: 88px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #33435c;
+  background: #fff;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.results-pagination button:disabled {
+  color: #a4afbf;
+  background: #f8fafd;
+  cursor: not-allowed;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 760px) {
+  .results-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(100px, 0.6fr);
+  }
+
+  .results-filters .search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 460px) {
+  .results-page {
+    gap: 12px;
+  }
+
+  .run-summary-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .run-summary-bar > div {
+    min-width: 100%;
+  }
+
+  .button-outline {
+    margin-left: auto;
+  }
+
+  .results-panel {
+    padding: 12px;
+  }
+
+  .results-pagination {
+    flex-wrap: wrap;
+  }
+}

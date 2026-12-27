@@ -1,0 +1,150 @@
+export type RunStatus = 'PENDING' | 'RUNNING' | 'COMPLETED' | 'FAILED'
+
+export type DemoRun = {
+  id: string
+  started: string
+  records: number
+  matched: number | null
+  exceptions: number | null
+  status: RunStatus
+  ruleVersion: string
+  internalFile: string
+  externalFile: string
+  failureReason?: string
+}
+
+export const demoRuns: DemoRun[] = [
+  {
+    id: 'RUN-1042',
+    started: 'Today, 10:30',
+    records: 10_050,
+    matched: 9_812,
+    exceptions: 238,
+    status: 'COMPLETED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-23.csv',
+    externalFile: 'external_trades_2026-12-23.csv',
+  },
+  {
+    id: 'RUN-1041',
+    started: 'Today, 09:15',
+    records: 8_000,
+    matched: 7_744,
+    exceptions: 256,
+    status: 'COMPLETED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-23-am.csv',
+    externalFile: 'external_trades_2026-12-23-am.csv',
+  },
+  {
+    id: 'RUN-1040',
+    started: 'Yesterday, 17:40',
+    records: 9_500,
+    matched: null,
+    exceptions: null,
+    status: 'FAILED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-22.csv',
+    externalFile: 'external_trades_2026-12-22.csv',
+    failureReason: 'Processing stopped while saving comparison results.',
+  },
+  {
+    id: 'RUN-1039',
+    started: 'Yesterday, 12:10',
+    records: 7_200,
+    matched: 7_080,
+    exceptions: 120,
+    status: 'COMPLETED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-22-mid.csv',
+    externalFile: 'external_trades_2026-12-22-mid.csv',
+  },
+  {
+    id: 'RUN-1038',
+    started: 'Yesterday, 09:00',
+    records: 6_400,
+    matched: 6_302,
+    exceptions: 98,
+    status: 'COMPLETED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-22-am.csv',
+    externalFile: 'external_trades_2026-12-22-am.csv',
+  },
+  {
+    id: 'RUN-1037',
+    started: 'Yesterday, 08:42',
+    records: 4_100,
+    matched: null,
+    exceptions: null,
+    status: 'RUNNING',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-22-early.csv',
+    externalFile: 'external_trades_2026-12-22-early.csv',
+  },
+  {
+    id: 'RUN-1036',
+    started: 'Yesterday, 08:20',
+    records: 0,
+    matched: null,
+    exceptions: null,
+    status: 'PENDING',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-22-pending.csv',
+    externalFile: 'external_trades_2026-12-22-pending.csv',
+  },
+  {
+    id: 'RUN-1035',
+    started: '22 Dec, 16:30',
+    records: 5_800,
+    matched: 5_730,
+    exceptions: 70,
+    status: 'COMPLETED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-21.csv',
+    externalFile: 'external_trades_2026-12-21.csv',
+  },
+  {
+    id: 'RUN-1034',
+    started: '22 Dec, 11:10',
+    records: 5_400,
+    matched: 5_299,
+    exceptions: 101,
+    status: 'COMPLETED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-21-am.csv',
+    externalFile: 'external_trades_2026-12-21-am.csv',
+  },
+  {
+    id: 'RUN-1033',
+    started: '21 Dec, 15:45',
+    records: 4_900,
+    matched: 4_812,
+    exceptions: 88,
+    status: 'COMPLETED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-20.csv',
+    externalFile: 'external_trades_2026-12-20.csv',
+  },
+  {
+    id: 'RUN-1032',
+    started: '21 Dec, 10:05',
+    records: 4_200,
+    matched: 4_111,
+    exceptions: 89,
+    status: 'COMPLETED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-20-am.csv',
+    externalFile: 'external_trades_2026-12-20-am.csv',
+  },
+  {
+    id: 'RUN-1031',
+    started: '20 Dec, 14:25',
+    records: 3_900,
+    matched: 3_810,
+    exceptions: 90,
+    status: 'COMPLETED',
+    ruleVersion: 'Exact match rules v1',
+    internalFile: 'internal_trades_2026-12-19.csv',
+    externalFile: 'external_trades_2026-12-19.csv',
+  },
+]

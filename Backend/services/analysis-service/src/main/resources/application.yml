@@ -1,0 +1,47 @@
+server:
+  port: ${SERVER_PORT:8086}
+
+spring:
+  application:
+    name: reconflow-analysis-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/reconflow}
+    username: postgres
+    password: admin1234
+  flyway:
+    schemas: ${DB_SCHEMA:reconflow_analysis}
+    default-schema: ${DB_SCHEMA:reconflow_analysis}
+    create-schemas: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA:reconflow_analysis}
+        jdbc:
+          time_zone: UTC
+
+services:
+  run:
+    base-url: ${RUN_SERVICE_URL:http://localhost:8081}
+  exception:
+    base-url: ${EXCEPTION_SERVICE_URL:http://localhost:8084}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Reconciliation dashboard analytics

@@ -1,0 +1,4 @@
+trade_id,instrument_id,side,quantity,price,currency,settlement_date
+S1001,ACME,BUY,100,25.50,USD,2026-12-29
+S1002,MEGA,SELL,40,112.75,EUR,2026-12-30
+S1003,IDX-42,BUY,250,8.125,GBP,2027-01-04

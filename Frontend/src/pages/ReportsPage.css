@@ -1,0 +1,165 @@
+.reports-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.report-generator,
+.exports-panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgb(29 51 84 / 3%);
+}
+
+.report-generator {
+  min-height: 150px;
+  padding: 14px 16px;
+}
+
+.report-generator h2,
+.exports-panel h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 680;
+}
+
+.report-generator > p {
+  margin: 5px 0 17px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.report-form-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 560px) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.report-form-row label {
+  display: grid;
+  gap: 6px;
+  color: #70819b;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.report-form-row select {
+  width: 100%;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  color: #33435c;
+  background: #f8fafd;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.report-form-row select:focus {
+  border-color: #8ca4ff;
+  box-shadow: 0 0 0 3px rgb(54 94 244 / 10%);
+}
+
+.report-form-row .button {
+  min-width: 116px;
+}
+
+.report-form-row .button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.report-feedback {
+  margin: 10px 0 0 !important;
+  color: var(--green) !important;
+  font-size: 10px !important;
+}
+
+.exports-panel {
+  min-height: 260px;
+  padding: 14px 16px;
+}
+
+.exports-table-scroll {
+  overflow-x: auto;
+}
+
+.exports-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.exports-table th {
+  height: 29px;
+  padding: 0 10px;
+  color: #71819a;
+  background: #eff4fa;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.exports-table th:first-child {
+  border-radius: 5px 0 0 5px;
+}
+
+.exports-table th:last-child {
+  border-radius: 0 5px 5px 0;
+}
+
+.exports-table td {
+  height: 37px;
+  padding: 0 10px;
+  border-bottom: 1px solid #e0e8f2;
+  color: #33435c;
+}
+
+.export-file-link {
+  padding: 0;
+  border: 0;
+  color: var(--primary);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.export-file-link:hover {
+  text-decoration: underline;
+}
+
+.exports-empty {
+  height: 64px !important;
+  color: var(--muted) !important;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .report-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-form-row .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 460px) {
+  .reports-page {
+    gap: 12px;
+  }
+
+  .report-generator,
+  .exports-panel {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+spring:
+  application:
+    name: reconflow-reporting-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/reconflow}
+    username: postgres
+    password: admin1234
+  flyway:
+    schemas: ${DB_SCHEMA:reconflow_reporting}
+    default-schema: ${DB_SCHEMA:reconflow_reporting}
+    create-schemas: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA:reconflow_reporting}
+        jdbc:
+          time_zone: UTC
+
+services:
+  run:
+    base-url: ${RUN_SERVICE_URL:http://localhost:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Run history views and CSV report exports
